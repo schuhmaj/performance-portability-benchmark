@@ -26,6 +26,7 @@
 #include <memory>
 #include <numeric>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
@@ -289,8 +290,7 @@ inline void read_obj(const std::string &filename, std::vector<Array3> &Vertices,
     std::ifstream file(filename);
 
     if (!file) {
-        std::cerr << "Error opening the file!" << std::endl;
-        return;
+        throw std::runtime_error("Could not open " + filename + ", run data/download_models.sh first");
     }
 
     std::string line;
