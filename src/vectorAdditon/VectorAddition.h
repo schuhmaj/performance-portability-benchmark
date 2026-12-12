@@ -61,13 +61,14 @@ namespace ppb {
     public:
         /**
          * Constructs a new Vector Addition class with a given size.
-         * Initializes the classes' input vectors with incrementing numbers starting from zero and
+         * Initializes the classes' input vectors with incrementing numbers, a from zero and b from one, so a + b
+         * differs from a + a and from b + b, and
          * fully zeros the output vector.
          * @param size - the size of the vector addition
          */
         explicit VectorAddition(const size_t size) : _size{size}, _inA(size), _inB(size) {
             std::iota(_inA.begin(), _inA.end(), 0);
-            std::iota(_inB.begin(), _inB.end(), 0);
+            std::iota(_inB.begin(), _inB.end(), 1);
         }
 
         /** Default Destructor */
@@ -111,6 +112,22 @@ namespace ppb {
                     throw std::runtime_error(ss.str());
                 }
             }
+#ifndef PPB_PROFILING
+            // One more untimed call, checked in full; profiling mode leaves it out so a profiler sees one launch per size
+            const std::vector<FloatType> result = vec().first;
+            if (result.size() != size) {
+                std::stringstream ss{};
+                ss << "Vector addition returned " << result.size() << " elements instead of " << size;
+                throw std::runtime_error(ss.str());
+            }
+            for (size_t i = 0; i < size; ++i) {
+                if (result[i] != vec._inA[i] + vec._inB[i]) {
+                    std::stringstream ss{};
+                    ss << "Vector addition failed at index " << i << "! " << result[i] << " != " << vec._inA[i] << " + " << vec._inB[i];
+                    throw std::runtime_error(ss.str());
+                }
+            }
+#endif
 #ifndef PPB_MEASURE_ONLY_KERNEL
             state.counters["kernel_time"] = benchmark::Counter(kernelTime, benchmark::Counter::kAvgIterations);
 #endif
