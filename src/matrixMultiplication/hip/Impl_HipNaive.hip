@@ -8,7 +8,7 @@ namespace ppb {
                                             const int M, const int N, const int K) {
         const unsigned int i = blockIdx.x * blockDim.x + threadIdx.x;
         const unsigned int j = blockIdx.y * blockDim.y + threadIdx.y;
-        if (i >= N || j >= M) {
+        if (i >= M || j >= N) {
             return;
         }
         FloatType sum = 0.0;
