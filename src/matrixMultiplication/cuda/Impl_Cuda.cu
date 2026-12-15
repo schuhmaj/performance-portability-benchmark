@@ -127,6 +127,8 @@ namespace ppb {
         cudaStreamSynchronize(stream);
         cudaEventSynchronize(stop);
         cudaEventElapsedTime(&elapsedTime, start, stop);
+        cudaEventDestroy(start);
+        cudaEventDestroy(stop);
         return std::make_pair(result, elapsedTime * 1e6);
     }
 

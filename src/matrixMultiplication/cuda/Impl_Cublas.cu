@@ -58,6 +58,8 @@ namespace ppb {
         PPB_MARKER_GPU_STOP("matmul-cublas");
         cudaEventSynchronize(stop);
         cudaEventElapsedTime(&elapsedTime, start, stop);
+        cudaEventDestroy(start);
+        cudaEventDestroy(stop);
 
         std::vector<FloatType> result(config.m * config.n);
         cudaMemcpy(result.data(), devC, sizeC, cudaMemcpyDeviceToHost);

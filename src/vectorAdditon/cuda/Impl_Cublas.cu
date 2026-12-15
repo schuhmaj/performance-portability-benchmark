@@ -43,6 +43,8 @@ namespace ppb {
         }
         cudaEventSynchronize(stop);
         cudaEventElapsedTime(&elapsedTime, start, stop);
+        cudaEventDestroy(start);
+        cudaEventDestroy(stop);
 
         std::vector<FloatType> result(size);
         cudaMemcpy(result.data(), deviceC, size * sizeof(FloatType), cudaMemcpyDeviceToHost);

@@ -191,6 +191,8 @@ namespace ppb {
 
         CHECK_HIP(hipEventSynchronize(stop));
         CHECK_HIP(hipEventElapsedTime(&elapsedTime, start, stop));
+        CHECK_HIP(hipEventDestroy(start));
+        CHECK_HIP(hipEventDestroy(stop));
         _timings.positionUpdateForceResetTime += (elapsedTime * 1e6);
     }
 
@@ -216,6 +218,8 @@ namespace ppb {
 
         CHECK_HIP(hipEventSynchronize(stop));
         CHECK_HIP(hipEventElapsedTime(&elapsedTime, start, stop));
+        CHECK_HIP(hipEventDestroy(start));
+        CHECK_HIP(hipEventDestroy(stop));
 
         _timings.velocityUpdateTime += (elapsedTime * 1e6);
     }
@@ -239,6 +243,8 @@ namespace ppb {
 
         CHECK_HIP(hipEventSynchronize(stop));
         CHECK_HIP(hipEventElapsedTime(&elapsedTime, start, stop));
+        CHECK_HIP(hipEventDestroy(start));
+        CHECK_HIP(hipEventDestroy(stop));
         _timings.forceUpdateTime += (elapsedTime * 1e6);
     }
 

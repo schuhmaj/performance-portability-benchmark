@@ -186,6 +186,8 @@ namespace ppb {
 
         cudaEventSynchronize(stop);
         cudaEventElapsedTime(&elapsedTime, start, stop);
+        cudaEventDestroy(start);
+        cudaEventDestroy(stop);
         _timings.positionUpdateForceResetTime += (elapsedTime * 1e6);
     }
 
@@ -210,6 +212,8 @@ namespace ppb {
 
         cudaEventSynchronize(stop);
         cudaEventElapsedTime(&elapsedTime, start, stop);
+        cudaEventDestroy(start);
+        cudaEventDestroy(stop);
 
         _timings.velocityUpdateTime += (elapsedTime * 1e6);
     }
@@ -232,6 +236,8 @@ namespace ppb {
 
         cudaEventSynchronize(stop);
         cudaEventElapsedTime(&elapsedTime, start, stop);
+        cudaEventDestroy(start);
+        cudaEventDestroy(stop);
         _timings.forceUpdateTime += (elapsedTime * 1e6);
     }
 

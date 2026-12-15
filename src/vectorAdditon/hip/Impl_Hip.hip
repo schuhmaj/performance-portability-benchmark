@@ -72,6 +72,8 @@ namespace ppb {
         hipStreamSynchronize(stream);
         hipEventSynchronize(stop);
         hipEventElapsedTime(&elapsedTime, start, stop);
+        hipEventDestroy(start);
+        hipEventDestroy(stop);
         return std::make_pair(result, elapsedTime * 1e6);
     };
 

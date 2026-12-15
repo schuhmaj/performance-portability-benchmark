@@ -102,6 +102,8 @@ namespace ppb {
             cudaFreeAsync(deviceC[i], stream[i]);
             cudaEventSynchronize(stop[i]);
             cudaEventElapsedTime(&elapsedTime, start[i], stop[i]);
+            cudaEventDestroy(start[i]);
+            cudaEventDestroy(stop[i]);
             totalElapsedTime += elapsedTime;
         }
         return std::make_pair(result, totalElapsedTime * 1e6);
