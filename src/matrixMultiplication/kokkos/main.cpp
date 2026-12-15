@@ -15,8 +15,8 @@ BENCHMARK(ppb::MatrixMultiplication<ppb::ImplKokkos<ppb::MatrixMultiplicationBen
 
 int main(int argc, char** argv) {
     ppb::MatrixMultiplicationBenchmarkConf::addContext("Kokkos");
-    Kokkos::ScopeGuard guard{argc, argv};
     benchmark::MaybeReenterWithoutASLR(argc, argv);
+    Kokkos::ScopeGuard guard{argc, argv};
     ppb::profiling::initialize(&argc, argv);
     benchmark::RunSpecifiedBenchmarks();
     benchmark::Shutdown();

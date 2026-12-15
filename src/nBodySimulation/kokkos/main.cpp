@@ -18,8 +18,8 @@ BENCHMARK(ppb::NBodySimulation<ppb::ImplKokkosReduction<ppb::NBodyBenchmarkConf:
 
 int main(int argc, char** argv) {
     ppb::NBodyBenchmarkConf::addContext("Kokkos");
-    Kokkos::ScopeGuard guard{argc, argv};
     benchmark::MaybeReenterWithoutASLR(argc, argv);
+    Kokkos::ScopeGuard guard{argc, argv};
     ppb::profiling::initialize(&argc, argv);
     benchmark::RunSpecifiedBenchmarks();
     benchmark::Shutdown();
