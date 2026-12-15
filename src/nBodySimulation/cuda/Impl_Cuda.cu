@@ -142,7 +142,7 @@ namespace ppb {
             const VectorType3 f = make_float3_scale(dr, fac);
             fi = make_float3_add(fi, f);
         }
-        forces[i] = fi;
+        forces[i] = make_float3_add(forces[i], fi);
     }
 
 
