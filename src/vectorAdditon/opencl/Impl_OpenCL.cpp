@@ -64,6 +64,9 @@ namespace ppb {
             if (err != CL_SUCCESS) throw std::runtime_error("SetKernelArg 1 failed");
             err = clSetKernelArg(kernel, 2, sizeof(cl_mem), &resultBuffer);
             if (err != CL_SUCCESS) throw std::runtime_error("SetKernelArg 2 failed");
+            const cl_ulong numElements = size;
+            err = clSetKernelArg(kernel, 3, sizeof(cl_ulong), &numElements);
+            if (err != CL_SUCCESS) throw std::runtime_error("SetKernelArg 3 failed");
 
             // 3. Launch kernel and Measure Time
             cl_event event;
