@@ -169,7 +169,7 @@ namespace ppb {
                     dr[d] = positions[indexI] - positions[indexJ];
                     dr2 += dr[d] * dr[d];
                 }
-                const auto invdr2 = 1. / dr2;
+                const FloatType invdr2 = 1.0 / dr2;
                 auto lj6 = sigmaSquared * invdr2;
                 lj6 = lj6 * lj6 * lj6;
                 const auto lj12 = lj6 * lj6;

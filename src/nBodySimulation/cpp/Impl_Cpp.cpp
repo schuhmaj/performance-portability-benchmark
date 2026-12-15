@@ -67,14 +67,14 @@ namespace ppb {
                 auto &pi = particles[i];
                 auto &pj = particles[j];
 
-                const auto sigma = (pi.getSigma() + pj.getSigma()) * 0.5;
+                const FloatType sigma = (pi.getSigma() + pj.getSigma()) * 0.5;
                 const auto sigmaSquared = sigma * sigma;
                 const auto epsilon24 = std::sqrt(pi.getEpsilon() * pj.getEpsilon()) * 24;
 
                 const auto dr = pi.getPosition() - pj.getPosition();
                 const auto dr2 = dot(dr, dr);
 
-                const auto invdr2 = 1. / dr2;
+                const FloatType invdr2 = 1.0 / dr2;
                 auto lj6 = sigmaSquared * invdr2;
                 lj6 = lj6 * lj6 * lj6;
                 const auto lj12 = lj6 * lj6;
