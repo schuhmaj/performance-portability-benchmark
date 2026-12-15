@@ -50,9 +50,9 @@ namespace ppb {
             const VectorType3& position = positionsHost[i];
             const VectorType3& velocity = velocitiesHost[i];
             const VectorType3& force = forcesHost[i];
-            particles[i].setPosition({position.x, position.y, position.z});
-            particles[i].setVelocity({velocity.x, velocity.y, velocity.z});
-            particles[i].setForce({force.x, force.y, force.z});
+            particles[i].setPosition({static_cast<FloatType>(position.x), static_cast<FloatType>(position.y), static_cast<FloatType>(position.z)});
+            particles[i].setVelocity({static_cast<FloatType>(velocity.x), static_cast<FloatType>(velocity.y), static_cast<FloatType>(velocity.z)});
+            particles[i].setForce({static_cast<FloatType>(force.x), static_cast<FloatType>(force.y), static_cast<FloatType>(force.z)});
         }
         return particles;
     }
@@ -60,7 +60,7 @@ namespace ppb {
     template class CudaParticleSoA<float>;
     template class CudaParticleSoA<double>;
 
-    __global__ void update_positions(VectorType3* positions, const VectorType3* velocities, VectorType3* forces, VectorType3* oldForces, const VectorType3 globalForce, const float deltaT, const size_t numParticles) {
+    __global__ void update_positions(VectorType3* positions, const VectorType3* velocities, VectorType3* forces, VectorType3* oldForces, const VectorType3 globalForce, const float_type deltaT, const size_t numParticles) {
         const unsigned int i = blockIdx.x * blockDim.x + threadIdx.x;
         if (i >= numParticles) {
             return;
@@ -96,15 +96,15 @@ namespace ppb {
     }
 
     __device__ inline VectorType3 make_float3_add(const VectorType3 a, const VectorType3 b) {
-        return make_float3(a.x + b.x, a.y + b.y, a.z + b.z);
+        return {a.x + b.x, a.y + b.y, a.z + b.z};
     }
 
     __device__ inline VectorType3 make_float3_sub(const VectorType3 a, const VectorType3 b) {
-        return make_float3(a.x - b.x, a.y - b.y, a.z - b.z);
+        return {a.x - b.x, a.y - b.y, a.z - b.z};
     }
 
     __device__ inline VectorType3 make_float3_scale(const VectorType3 v, const float_type s) {
-        return make_float3(v.x * s, v.y * s, v.z * s);
+        return {v.x * s, v.y * s, v.z * s};
     }
 
     __device__ inline float_type dot3(const VectorType3 a, const VectorType3 b) {
@@ -121,7 +121,7 @@ namespace ppb {
             return;
         }
 
-        VectorType3 fi = make_float3(0.f, 0.f, 0.f);
+        VectorType3 fi = {0.f, 0.f, 0.f};
         for (unsigned int j = 0; j < numParticles; ++j) {
             if (i == j) continue;
 
