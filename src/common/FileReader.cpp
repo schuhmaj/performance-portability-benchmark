@@ -7,7 +7,7 @@
 #include <sstream>
 
 
-std::string read(const std::string &fileName) {
+std::string ppb::FileReader::read(const std::string &fileName) {
     // Chek if the file exists
     if (!std::filesystem::exists(fileName)) {
         throw std::runtime_error("File does not exist");
