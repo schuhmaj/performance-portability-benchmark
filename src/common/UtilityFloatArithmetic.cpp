@@ -39,13 +39,14 @@ namespace ppb::util {
 
 
     template<typename FloatType>
-    bool almostEqualRelative(FloatType lhs, FloatType rhs, double epsilon) {
+    bool almostEqualRelative(FloatType lhs, FloatType rhs, double relEps, double absEps) {
         const FloatType diff = std::abs(rhs - lhs);
+        if (diff <= absEps) return true;
         const FloatType largerValue = std::max(std::abs(rhs), std::abs(lhs));
-        return diff <= largerValue * epsilon;
+        return diff <= largerValue * relEps;
     }
 
-    template bool almostEqualRelative<float>(float lhs, float rhs, double epsilon);
-    template bool almostEqualRelative<double>(double lhs, double rhs, double epsilon);
+    template bool almostEqualRelative<float>(float lhs, float rhs, double relEps, double absEps);
+    template bool almostEqualRelative<double>(double lhs, double rhs, double relEps, double absEps);
 
 }

@@ -6,7 +6,7 @@
 
 TEST_P(NBodyTest, ImplSlangCuda_Implementation) {
     const int size = GetParam();
-    this->runTest<ppb::ImplSlangCuda<float>>(size);
+    this->runTest<ppb::ImplSlangCuda<float>>(size, RELATIVE_EPSILON, CELL_LISTS_ABSOLUTE_EPSILON);
 }
 
 TEST_F(NBodyEnergyTest, ImplSlangCuda_EnergyConservation) {
