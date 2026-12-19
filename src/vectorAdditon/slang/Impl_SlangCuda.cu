@@ -1,5 +1,7 @@
 #include "common/Profiling.h"
 #include <chrono>
+#include <stdexcept>
+#include <string>
 #include <utility>
 #include "common/cuda/Common_Structs.cuh"
 #include "common/UtilityFloatArithmetic.h"
@@ -26,6 +28,9 @@ namespace ppb {
         std::pair<std::vector<FloatType>, double> operator()(const std::vector<FloatType> &a, const std::vector<FloatType> &b) {
             CHECK(cuCtxSetCurrent(context.ctx));
             const size_t size = a.size();
+            if (size % 4 != 0) {
+                throw std::invalid_argument("Slang-CUDA vector addition adds 4 elements per thread and needs a size divisible by 4, got " + std::to_string(size));
+            }
 
             DeviceMemory devA{sizeof(FloatType) * size};
             DeviceMemory devB{sizeof(FloatType) * size};
@@ -40,16 +45,17 @@ namespace ppb {
                 ResourceSlot B;
                 ResourceSlot C;
             };
+            constexpr uint32_t elements_per_vec4 = 4;
+            uint32_t vec4_count = (size + elements_per_vec4 - 1) / elements_per_vec4;
+            // the shader's GetDimensions reads this field as the number of 4-element vectors
             PushParams params{
-                    {devA.ptr, size},
-                    {devB.ptr, size},
-                    {devC.ptr, size}
+                    {devA.ptr, vec4_count},
+                    {devB.ptr, vec4_count},
+                    {devC.ptr, vec4_count}
             };
 
             constexpr uint32_t local_size_x = 256;
             const uint32_t global_size_x = size / local_size_x + 1;
-            constexpr uint32_t elements_per_vec4 = 4;
-            uint32_t vec4_count = (size + elements_per_vec4 - 1) / elements_per_vec4;
             uint32_t num_workgroups = (vec4_count + local_size_x - 1) / local_size_x;
 
             CUdeviceptr memory;

@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <benchmark/benchmark.h>
 #include <chrono>
+#include <stdexcept>
 #include <iostream>
 #include <memory>
 #include <optional>
@@ -26,6 +27,9 @@ namespace ppb {
 
         std::pair<std::vector<FloatType>, double> operator()(const std::vector<FloatType> &a, const std::vector<FloatType> &b) {
             const unsigned int size = a.size();
+            if (size % 4 != 0) {
+                throw std::invalid_argument("Vulkan vector addition adds 4 elements per thread and needs a size divisible by 4, got " + std::to_string(size));
+            }
             std::vector<FloatType> result(size, 0.0);
             try {
                 auto tensorA = manager.tensor(a);
